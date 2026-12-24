@@ -1373,7 +1373,7 @@ let minuteVa = 0; const place2 = (suite) => { clearTimeout(minuteVa); minuteVa =
   if (!cs) return entreBoite(); if (!cs.length) { lui.hidden = true; tais(); return; }
   for (let n = 0; n < cs.length; n++, B.i++) { const c = cs[B.i % cs.length], p = c.at(); if (p && !(c.libre && surDesMots(...p, c.t))) { await rejoint(c); break; } } ronde(cs.length); }, Math.max(suite ? 0 : 70, jusqua - performance.now())); };
 /* la ronde : il reste posé un moment, puis il fait son numéro (il saute de place en place, une cabriole, une cachette), et il recommence. Là où il a quelque chose à montrer, il alterne. */
-const RYTHME = () => (table?.etape === 'frigo' ? (B.coin?.long ? 4200 : 1500) : table ? 3200 : 2100 + Math.random() * 900);
+const RYTHME = () => (table?.etape === 'frigo' ? (B.coin?.long ? 5600 : 3000) : table ? 4800 : 4000 + Math.random() * 1500);
 const peutJouer = () => !courant() && !voirNeuf && !choix && !guideR && !$('.loupe') && !$('.offrir') && !$('#mot') && !table?.note && (!table || ['frigo', 'scene'].includes(table.etape));
 /* un doigt levé que le téléphone n'a pas signalé ne doit pas le figer */
 let surVerre = 0; for (const k of ['touchstart', 'touchend', 'touchcancel']) addEventListener(k, (e) => { surVerre = e.touches.length; }, { passive: true, capture: true });
@@ -1427,11 +1427,11 @@ const cabriole = async () => { const S = ` scaleX(${B.coin?.sens ?? 1})`, o = { 
 /* seul : quand personne ne l'a touché, il joue avec moins de bruit */
 const balade = async (seul) => { if (occupe || anime || calme() || lui.hidden || doigt || glisse || tape() || B.coin?.porte) { JEU.n = 0; jusqua = 0; return place2(); }
   ronron(0); finJeu(); const id = ++JEU.id, k0 = cleDe(), la = () => id === JEU.id && k0 === cleDe(); JEU.va = 1; clearTimeout(minuteRonde); clearTimeout(minuteVa); clearTimeout(minutePlace); CALIN.parti = performance.now() + 3e4;
-  try { const n = seul ? 3 + (Math.random() < .5) : Math.min(5, pistes().length + 1), faits2 = [];
+  try { const n = seul ? 2 + (Math.random() < .5) : Math.min(5, pistes().length + 1), faits2 = [];
     for (let i = 0; i < n; i++) { const xs = loinDe(pistes()), neufs = xs.filter((c) => !faits2.some((p) => Math.hypot(p[0] - c.at()[0], p[1] - c.at()[1]) < 60)), c = auSort(neufs.length ? neufs : xs); if (!c) break; const p = c.at(); faits2.push(p); B.coin = { ...c, dit: '', fait: '' };
       if (!(await vaA(...p, c)) || !la()) return; if (c.el) joue(c.el, [{ transform: 'none' }, { transform: `translateY(5px) rotate(${c.sens > 0 ? .7 : -.7}deg)` }, { transform: 'translateY(-1px)' }, { transform: 'none' }], { duration: 260, easing: 'ease-out', fill: 'none' });
-      const cat = c.el && sujetDe(+c.el.dataset.id)?.cat; if (!seul) { if (i % 2 === 0) coeurs(1); if (i === 1 || i === 3) crie(CRIS[cat] ?? 'Hop !'); } else if (i === 1 && JEU.tour % 2) crie(CRIS[cat] ?? 'Hop !'); await attends(seul ? (i === 1 ? 640 : 340) : i === 1 || i === 3 ? 620 : 300); if (!la()) return; }
-    await cabriole(); if (!la()) return; await attends(260); if (!la()) return;
+      const cat = c.el && sujetDe(+c.el.dataset.id)?.cat; if (!seul) { if (i % 2 === 0) coeurs(1); if (i === 1 || i === 3) crie(CRIS[cat] ?? 'Hop !'); } else if (i === 1 && JEU.tour % 2) crie(CRIS[cat] ?? 'Hop !'); await attends(seul ? 850 + Math.random() * 350 : i === 1 || i === 3 ? 800 : 480); if (!la()) return; }
+    await cabriole(); if (!la()) return; await attends(seul ? 700 : 400); if (!la()) return;
     if (JEU.tour++ % 4 === 3) await part(la); else await cache3(la, seul);
   } finally { if (id === JEU.id) { finJeu(); JEU.n = 0; jusqua = 0; place2(seul); } } };
 /* il se tapit derrière un papier : un œil, l'autre côté, une autre cachette, puis bouh */
